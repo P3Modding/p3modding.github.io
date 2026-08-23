@@ -155,7 +155,7 @@ The following fields have been identified:
 000003CC field_3CC dd ?
 000003D0 field_3D0_wares_copy dd 24 dup(?)
 00000430 field_430_unknown_wares_data dd 24 dup(?)
-00000490 field_490_weird_prods dd 24 dup(?)
+00000490 field_490_daily_production dd 24 dup(?) ; raw units/day at FULL utilization (nominal capacity; facilities count by existence, staffing ignored - verified down to 0% utilization); t2 = t1 + 10 days of this; nonzero exactly for the wares the town produces. The market hall window shows actual staffing-scaled output instead, which is why the two differ
 000004F0 field_4F0_consumption_data consumption_data 24 dup(?)
 00000670 field_670 dd ?
 00000674 field_674 dd ?
@@ -242,7 +242,8 @@ The following fields have been identified:
 00000820 field_820 dd ?
 00000824 field_824_current_ship_level db 4 dup(?)
 00000828 field_828_always_zero db 4 dup(?)
-0000082C field_82C dd ?
+0000082C field_82C dw ?
+0000082E field_82E_auto_trader_chain_head dw ? ; head of the town's auto-trader chain (records linked via their field_0, ended by an out-of-range index; 0xFFFF = empty, sentinel write 0x525F08). A hireable tavern captain is a chain record with field_8 <= 0x20 and merchant 0xFF - the captain resolver 0x5269A0(town, merchant) walks the chain applying exactly that, preferring a captain the asking merchant employs; the sibling resolver 0x5261D0 does the same for the town's pirate captain (field_8 > 0x20, one per town)
 00000830 field_830 dd ?
 00000834 field_834 db ?
 00000835 field_835 db ?
